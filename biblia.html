@@ -28,11 +28,11 @@ h2{font-size:15px;font-weight:600;margin:0 0 24px;color:var(--kt)}
 .ch{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));color:#0b0b0b}
 .ch nav{display:flex;align-items:center;gap:clamp(14px,2.6vw,40px);font:400 17px/1 var(--f);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .ch nav::-webkit-scrollbar{display:none}
-.ch a,.ch button{color:inherit;text-decoration:none;font:inherit;border:0;cursor:pointer;padding:0;transition:background .2s,color .2s}
+.ch a,.ch button{color:inherit;text-decoration:none;font:inherit;border:0;cursor:pointer;padding:0;transition:background .5s,color .5s}
 .ch button{background:none}
 .ch nav a,.ch nav button,.ch a.wmw{padding:6px 12px;margin:-6px -12px;border-radius:12px;display:block}
 .ch nav{padding:8px 12px;margin:-8px -12px}
-.ch a:hover,.ch button:hover,.ch a:focus-visible,.ch button:focus-visible,.ch button[aria-expanded="true"]{background:var(--fg);color:var(--bg);outline:none}
+.ch button[aria-expanded="true"]{background:var(--fg);color:var(--bg);outline:none}@media (hover:hover){.ch a:hover,.ch button:hover,.ch a:focus-visible,.ch button:focus-visible{background:var(--fg);color:var(--bg);outline:none}}
 .ch .wm{font-size:17px}
 @media(max-width:520px){.ch{padding-top:14px;gap:10px}.ch nav{font-size:13px;gap:11px}.ch .wm{font-size:15px}.ch nav a,.ch nav button,.ch a.wmw{padding:5px 8px;margin:-5px -8px;border-radius:10px}.ch nav{padding:7px 8px;margin:-7px -8px}}
 #bn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;z-index:20;display:flex;gap:8px;align-items:center;max-width:calc(100vw - 24px);transform:translate(-50%,-22px) scale(.9);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
@@ -115,7 +115,7 @@ input[type=range]{width:100%}
 #ld .dots{position:relative;width:70px;height:70px;animation:ldspin 3.2s linear infinite}#ld .dots i{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:var(--fg);animation:lddot 1.2s ease-in-out infinite;animation-delay:calc(var(--n)*-.24s);transform:rotate(calc(var(--n)*72deg)) translateY(-28px)}@keyframes lddot{0%,100%{transform:rotate(calc(var(--n)*72deg)) translateY(-28px) scale(1)}50%{transform:rotate(calc(var(--n)*72deg)) translateY(-12px) scale(.45)}}@keyframes ldspin{to{transform:rotate(360deg)}}
 #tp{position:fixed;inset:0;z-index:10;visibility:hidden;transition:visibility 0s linear .75s}
 #tp.open{visibility:visible;transition-delay:0s}
-#tp .sh{position:absolute;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));top:var(--tt,92px);bottom:max(14px,env(safe-area-inset-bottom,0px));box-sizing:border-box;display:flex;flex-direction:column;overflow:auto;background:#0000ff;color:#fff;border-radius:clamp(28px,4.2vw,56px);padding:clamp(18px,2.6vw,30px);transform:translateY(115%);transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+#tp .sh{position:absolute;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));top:var(--tt,92px);bottom:max(14px,env(safe-area-inset-bottom,0px));box-sizing:border-box;display:flex;flex-direction:column;overflow:auto;background:#2151f5;color:#fff;border-radius:clamp(28px,4.2vw,56px);padding:clamp(18px,2.6vw,30px);transform:translateY(115%);transition:transform .75s cubic-bezier(.2,.8,.2,1)}
 #tp.open .sh{transform:none}
 #tp .hd{display:flex;justify-content:center;align-items:baseline;margin:0 0 clamp(14px,2vw,22px);font-size:15px;line-height:1;text-align:center}
 #tp .hd b{font-weight:500}
@@ -148,7 +148,7 @@ input[type=range]{width:100%}
 #after>section:first-child{padding-top:clamp(24px,4vw,56px)}#after>section.hero:first-child{padding-top:68px}
 
 header nav a,header nav button,.ch nav a,.ch nav button,#bn a,#bn button,#tp .hd{text-transform:capitalize}
-</style>
+/*press*/nav a:active,nav button:active,.ch nav a:active,.ch nav button:active,.ch a.wmw:active,#bn a:active,#bn button:active{background:var(--fg);color:var(--bg);transition-duration:.1s}nav button[aria-expanded="true"],.ch button[aria-expanded="true"]{transition-duration:.1s}</style><script>document.addEventListener("touchstart",function(){},{passive:true})</script>
 <script>var __th=(location.hash.match(/(light|dark)$/)||[])[1];try{if(__th)localStorage.setItem("at-theme",__th);else __th=localStorage.getItem("at-theme")}catch(e){}if(__th==="light"||__th==="dark")document.documentElement.setAttribute("data-theme",__th)</script>
 </head>
 <body>
@@ -177,7 +177,7 @@ setTimeout(hide,6000);addEventListener("pageshow",function(){top();setTimeout(to
     <a class="wmw" href="index.html#main" aria-label="Archtype home"><span class="wm"></span></a>
     <nav aria-label="Main">
       <button type="button" id="tf">typefaces</button>
-      <a href="#about">about</a>
+      <a href="about.html">about</a>
       <a href="#subscribe">subscribe</a>
       <a href="#newsletter">newsletter</a>
       <button type="button" id="th2" aria-label="Toggle dark mode">dark</button>
