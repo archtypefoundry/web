@@ -100,7 +100,7 @@ input[type=range]{width:100%}
 #gbar i{position:absolute;top:-3px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#fff}
 #gwl{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;font:400 11px/1 var(--f);pointer-events:none}
 #gwl span{opacity:.45}#gwl span.on{opacity:1}
-.fbw{margin-top:48px;overflow:hidden}
+.fbw{margin-top:0;padding-top:48px;background:var(--bg);overflow:hidden}body .fbw .fb{margin-inline:8px}
 .fb{transform:translateY(101%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .fbw.in .fb{transform:none}
 @media (prefers-reduced-motion:reduce){.fb{transform:none;transition:none}}
@@ -385,5 +385,6 @@ a.addEventListener('pointerenter',on);a.addEventListener('pointerleave',off);a.a
 })();
 </script>
 <script>(function(){var w=document.querySelector(".fbw");if(!w)return;w.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(e){if((a.getAttribute("href")||"#")==="#")e.preventDefault()})});if(!("IntersectionObserver" in window)){w.classList.add("in");return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){w.classList.add("in")}else if(e.boundingClientRect.top>0){w.classList.remove("in")}})},{threshold:.35});io.observe(w)})()</script>
+<script>/*fbbg*/(function(){var w=document.querySelector(".fbw"),fb=w&&w.querySelector(".fb");if(!w||!fb)return;var r=document.documentElement;try{r.style.transition="background-color .5s ease"}catch(e){}function sync(){var on=w.classList.contains("in"),st=r.style;if(on){st.backgroundImage="linear-gradient(var(--bg),var(--bg))";st.backgroundSize="100% 100%";st.backgroundRepeat="no-repeat";st.backgroundColor=getComputedStyle(fb).backgroundColor}else{st.backgroundImage=st.backgroundSize=st.backgroundRepeat=st.backgroundColor=""}}new MutationObserver(sync).observe(w,{attributes:true,attributeFilter:["class"]});new MutationObserver(function(){setTimeout(sync,60)}).observe(r,{attributes:true,attributeFilter:["data-theme"]});addEventListener("resize",sync);sync()})();</script>
 </body>
 </html>
