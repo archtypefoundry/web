@@ -241,7 +241,7 @@ LEAVES A TRACE.</textarea>
 </section>
 
 <div id="gpop" hidden role="dialog" aria-label="Glyph weight"><canvas id="gcv" aria-hidden="true"></canvas><div id="gnum"></div><div id="gbar"><i></i></div><div id="gwl"><span>Thin</span><span>Light</span><span>Regular</span><span>Semi Bold</span><span>Bold</span></div></div>
-<div class="fbw"><div class="fb" role="contentinfo"><p>2026 arch type foundry. All rights reserved</p><ul><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privacy &amp; Cookies</a></li><li><a href="#">Imprint</a></li><li><a href="#">Services</a></li></ul></div></div>
+<div class="fbw"><div class="fb" role="contentinfo"><p>2026 arch type foundry. All rights reserved</p><ul><li><a href="contact.html">Contact</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privacy &amp; Cookies</a></li><li><a href="#">Imprint</a></li><li><a href="#">Services</a></li></ul></div></div>
 </div>
 
 <script>
@@ -550,6 +550,6 @@ a.addEventListener('pointerenter',on);a.addEventListener('pointerleave',off);a.a
 })();
 </script>
 <script>(function(){var f=document.querySelectorAll(".fb a[data-f]");f.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();if(a.dataset.f==="tf"){window.scrollTo({top:0,behavior:"smooth"});setTimeout(function(){var t=document.getElementById("tf");if(t)t.click()},350)}})})})()</script>
-<script>(function(){var w=document.querySelector(".fbw");if(!w)return;w.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault()})});if(!("IntersectionObserver" in window)){w.classList.add("in");return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){w.classList.add("in")}else if(e.boundingClientRect.top>0){w.classList.remove("in")}})},{threshold:.35});io.observe(w)})()</script>
+<script>(function(){var w=document.querySelector(".fbw");if(!w)return;w.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(e){if((a.getAttribute("href")||"#")==="#")e.preventDefault()})});if(!("IntersectionObserver" in window)){w.classList.add("in");return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){w.classList.add("in")}else if(e.boundingClientRect.top>0){w.classList.remove("in")}})},{threshold:.35});io.observe(w)})()</script>
 </body>
 </html>

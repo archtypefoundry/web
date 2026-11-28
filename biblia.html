@@ -226,7 +226,7 @@ setTimeout(hide,6000);addEventListener("pageshow",function(){top();setTimeout(to
 </section>
 
 <div id="gpop" hidden role="dialog" aria-label="Glyph weight"><div id="gg"></div><div id="gnum"></div><div id="gbar"><i></i></div><div id="gwl"><span>Regular</span><span>Medium</span><span>Semi Bold</span><span>Bold</span><span>Black</span></div></div>
-<div class="fbw"><div class="fb" role="contentinfo"><p>2026 arch type foundry. All rights reserved</p><ul><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privacy &amp; Cookies</a></li><li><a href="#">Imprint</a></li><li><a href="#">Services</a></li></ul></div></div>
+<div class="fbw"><div class="fb" role="contentinfo"><p>2026 arch type foundry. All rights reserved</p><ul><li><a href="contact.html">Contact</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privacy &amp; Cookies</a></li><li><a href="#">Imprint</a></li><li><a href="#">Services</a></li></ul></div></div>
 </div>
 
 <script>
@@ -384,6 +384,6 @@ a.addEventListener('pointerenter',on);a.addEventListener('pointerleave',off);a.a
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeG()});
 })();
 </script>
-<script>(function(){var w=document.querySelector(".fbw");if(!w)return;w.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault()})});if(!("IntersectionObserver" in window)){w.classList.add("in");return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){w.classList.add("in")}else if(e.boundingClientRect.top>0){w.classList.remove("in")}})},{threshold:.35});io.observe(w)})()</script>
+<script>(function(){var w=document.querySelector(".fbw");if(!w)return;w.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(e){if((a.getAttribute("href")||"#")==="#")e.preventDefault()})});if(!("IntersectionObserver" in window)){w.classList.add("in");return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){w.classList.add("in")}else if(e.boundingClientRect.top>0){w.classList.remove("in")}})},{threshold:.35});io.observe(w)})()</script>
 </body>
 </html>
