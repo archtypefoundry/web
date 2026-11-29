@@ -148,7 +148,7 @@ input[type=range]{width:100%}
 #after>section:first-child{padding-top:clamp(24px,4vw,56px)}#after>section.hero:first-child{padding-top:68px}
 
 header nav a,header nav button,.ch nav a,.ch nav button,#bn a,#bn button,#tp .hd{text-transform:capitalize}
-/*press*/nav a:active,nav button:active,.ch nav a:active,.ch nav button:active,.ch a.wmw:active,#bn a:active,#bn button:active{background:var(--fg);color:var(--bg);transition-duration:.1s}nav button[aria-expanded="true"],.ch button[aria-expanded="true"]{transition-duration:.1s}/*lsb*/body{letter-spacing:.012em}</style><script>document.addEventListener("touchstart",function(){},{passive:true})</script>
+/*press*/nav a:active,nav button:active,.ch nav a:active,.ch nav button:active,.ch a.wmw:active,#bn a:active,#bn button:active{background:var(--fg);color:var(--bg);transition-duration:.1s}nav button[aria-expanded="true"],.ch button[aria-expanded="true"]{transition-duration:.1s}/*lsb*/body{letter-spacing:.012em}/*gsingle*/#gbar,#gwl,#gnum{display:none!important}</style><script>document.addEventListener("touchstart",function(){},{passive:true})</script>
 <script>var __th=(location.hash.match(/(light|dark)$/)||[])[1];try{if(__th)localStorage.setItem("at-theme",__th);else __th=localStorage.getItem("at-theme")}catch(e){}if(__th==="light"||__th==="dark")document.documentElement.setAttribute("data-theme",__th)</script>
 </head>
 <body>
@@ -192,7 +192,7 @@ setTimeout(hide,6000);addEventListener("pageshow",function(){top();setTimeout(to
     <h1 class="big" id="big" aria-label="Biblia"></h1>
     <div class="sl"><label for="vs">Weight <b id="vw">400</b></label><input id="vs" type="range" min="400" max="900" value="400" aria-label="Weight"></div>
   </div>
-  <p>Biblia revives the lettering cut into the family Bible of a nineteenth-century household. Move the pointer, and the brown plate slips out of register.</p>
+  <p>Biblia began with a family Bible from the 1800s found at a flea market in London, its letters still holding time inside them. Move the pointer, and the brown plate slips out of register.</p>
 </section>
 
 <section id="specimen">
@@ -208,8 +208,8 @@ setTimeout(hide,6000);addEventListener("pageshow",function(){top();setTimeout(to
 <section id="info">
   <h2>Info</h2>
   <div class="info">
-    <p>Biblia is a recreation of the lettering engraved in a family Bible of the 1800s: the births, marriages and deaths of one household, written in by hand across generations, and the title page set in a heavy engraved serif.</p>
-    <p>The drawing keeps the hairlines and swelling stems of the original plate, then lets the stroke grow from Regular to Black on a single axis, so the old page can be set at any weight a new page needs.</p>
+    <p>Biblia began with a book our friend Kim Jesang found at a flea market in London, a family Bible from the 1800s. We came across it by chance and were drawn in by the letters printed on its pages. More than a century on, they had kept their form intact, yet looking closely, they seemed to hold time inside them. So we set out to restore that time.</p>
+    <p>It comes in a single Regular. It recreates the universality of metal type, where one set of letters served every page, and keeps that limit as part of the design.</p>
   </div>
 </section>
 
@@ -365,11 +365,11 @@ a.addEventListener('pointerenter',on);a.addEventListener('pointerleave',off);a.a
 
   /* glyphs */
   var gl=$("gl"),pop=$("gpop"),gg=$("gg"),gwl=pop.querySelectorAll("#gwl span"),gbi=document.querySelector("#gbar i"),cur=null,gf=.2,gt=.2,graf=0;
-  function gdraw(){var w=W0+gf*(W1-W0);gg.style.fontWeight=Math.round(w);gbi.style.left=(gf*100)+"%";$("gnum").textContent=Math.round(w);
+  function gdraw(){var w=W0;gg.style.fontWeight=Math.round(w);gbi.style.left=(gf*100)+"%";$("gnum").textContent=Math.round(w);
     var ni=Math.round(gf*4);gwl.forEach(function(el,i){el.className=i===ni?"on":""})}
   function gloop(){gf+=(gt-gf)*.2;if(Math.abs(gt-gf)<.0008)gf=gt;gdraw();graf=gf===gt?0:requestAnimationFrame(gloop)}
   function gkick(){if(!graf&&!pop.hidden)graf=requestAnimationFrame(gloop)}
-  function openG(c,btn){gg.textContent=c;gf=gt=.2;pop.hidden=false;gdraw();
+  function openG(c,btn){gg.textContent=c;gf=gt=0;pop.hidden=false;gdraw();
     pop.classList.remove("bleed");void pop.offsetWidth;pop.classList.add("bleed");
     if(cur)cur.classList.remove("gsel");cur=btn;btn.classList.add("gsel")}
   function closeG(){pop.hidden=true;pop.classList.remove("bleed");if(graf){cancelAnimationFrame(graf);graf=0}}
