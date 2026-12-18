@@ -52,7 +52,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 24px;color:var(--kt)}
 @keyframes cvin{from{transform:scale(1.05);opacity:0}to{transform:none;opacity:1}}
 /* hero box */
 .vt{--sc:1;--r:clamp(20px,3.6vw,48px);position:relative;margin:0 auto;max-width:1500px;height:min(calc(100svh - 92px),1400px);min-height:380px;border-radius:var(--r);background:var(--k);color:var(--on);overflow:hidden;display:grid;place-items:center;touch-action:pan-y;cursor:text}
-.vt{transform:scale(var(--sc));transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.vt{transform:scale(var(--sc));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .vt.on{--sc:1}
 @media (hover:hover) and (pointer:fine){.vt{--sc:.82}.vt.on{--sc:1}}
 .vt .lab{z-index:2;position:absolute;top:22px;left:0;right:0;text-align:center;font:400 13px/1 var(--f);opacity:.9;pointer-events:none}
