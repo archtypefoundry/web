@@ -414,6 +414,9 @@ var dn=false,sx=0,sl0=0,mv=false;
 tr.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;dn=true;mv=false;sx=e.clientX;sl0=tr.scrollLeft});
 addEventListener("pointermove",function(e){if(!dn)return;var d=e.clientX-sx;if(Math.abs(d)>4){mv=true;tr.style.scrollSnapType="none";tr.style.scrollBehavior="auto";tr.scrollLeft=sl0-d}});
 addEventListener("pointerup",function(e){if(!dn)return;dn=false;if(!mv)return;var d=e.clientX-sx;tr.style.scrollSnapType="";tr.style.scrollBehavior="";go(cur+(d<-40?1:d>40?-1:0))});
+function zone(e){var r=tr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;return x<.3?-1:x>.7?1:0}
+tr.addEventListener("click",function(e){if(mv){mv=false;return}var z=zone(e);if(z)go(z<0?(cur===0?n-1:cur-1):(cur===n-1?0:cur+1))});
+tr.addEventListener("mousemove",function(e){if(dn)return;var z=zone(e);tr.style.cursor=z<0?"w-resize":z>0?"e-resize":"grab"});
 addEventListener("resize",function(){tr.scrollLeft=cur*w()});
 })})();</script>
 </body>
